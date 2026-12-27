@@ -43,7 +43,7 @@ export const useChatStore = create((set, get) => ({
         receiverId: selectedUser._id,
         ...messageData,
       });
-      set({ messages: [...messages, res.data] });
+      set({ messages: [...get().messages, res.data] });
       socket.emit("message:send", { ...res.data, receiverId: selectedUser._id, senderId: authUser._id });
     } catch (error) {
       toast.error(error.response?.data?.message || "Failed to send message");
